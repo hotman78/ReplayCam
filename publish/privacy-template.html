@@ -4,100 +4,115 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>ReplayCam のプライバシーポリシー</title>
+  <meta name="theme-color" content="#101414">
+  <meta name="description" content="Android アプリ ReplayCam のプライバシーポリシー。カメラとマイクの使用、一時録画の仕組み、動画の保存と削除、共有、問い合わせ先をご案内します。">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://hotman78.github.io/ReplayCam/privacy/">
+  <title>プライバシーポリシー | ReplayCam</title>
   <style>
     :root {
-      --paper:#f7f9f5; --text:#17231c; --sub:#45554c;
-      --accent:#315b26; --rule:#d7e1d5; --card:#ebf6de;
-      --brand:#152016; --lime:#bdff65;
+      --paper:#fafbf8; --ink:#191f1b; --muted:#536059; --rule:#d9dfd9;
+      --link:#245d3a; --accent:#bdff65; --panel:#ecf5e5; --hero:#101414;
     }
     @media (prefers-color-scheme:dark) {
       :root {
-        --paper:#101313; --text:#f4f7f4; --sub:#bec9bf;
-        --accent:#bdff65; --rule:#333e38; --card:#202d23;
+        --paper:#141817; --ink:#eef3ef; --muted:#b5c2b9; --rule:#343c38;
+        --link:#bdff65; --panel:#202c24;
       }
     }
-    * { box-sizing:border-box }
+    * {box-sizing:border-box}
     body {
-      margin:0; background:var(--paper); color:var(--text);
-      font-family:system-ui, "Hiragino Sans", "Yu Gothic", sans-serif;
-      line-height:1.85; overflow-wrap:anywhere; line-break:strict;
+      margin:0; background:var(--paper); color:var(--ink); font:1rem/1.9 system-ui, "Hiragino Sans", "Yu Gothic", sans-serif;
+      overflow-wrap:anywhere; line-break:strict; -webkit-text-size-adjust:100%;
     }
-    header { color:var(--lime); background:var(--brand) }
-    header div,main { width:min(92%,45rem); margin:auto }
-    header div { display:flex; align-items:center; gap:.6rem; padding:1rem 0; font-size:1.25rem; font-weight:750 }
-    header small { margin-left:auto; font-weight:500; font-size:.85rem }
-    main { padding:clamp(1.5rem,5vw,3rem) 0 4rem }
-    h1,h2 { line-height:1.45; text-wrap:balance }
-    h1 { font-size:clamp(1.35rem,5.8vw,2.1rem); margin:0 0 1.1rem }
-    h2 { margin:0 0 .75rem; font-size:1.16rem; color:var(--accent) }
-    p { margin:.5rem 0 }
-    section { padding:1.4rem 0; border-bottom:1px solid var(--rule) }
-    .lead { padding:1.1rem 1.2rem; background:var(--card); border-radius:.8rem }
-    dt { font-weight:bold; margin:.75rem 0 0 }
-    dd { margin:0 }
-    dl { margin:0 }
-    code { font-size:.96em }
-    small { color:inherit }
-    footer { padding-top:1rem; color:var(--sub); font-size:.875rem }
-    mark { background:#ffe390; color:#332800; padding:.15rem .3rem; font-weight:700 }
+    header {background:var(--hero); color:#fff}
+    .wrap,main,footer {width:min(100% - 2.5rem,44rem); margin-inline:auto}
+    .wrap {padding:1.35rem 0 2rem}
+    .brand {display:flex; align-items:center; flex-wrap:wrap; gap:.45rem; font-size:1.2rem; font-weight:730; letter-spacing:-.03em}
+    .brand svg {width:2.05rem; height:2.05rem; margin-left:-.28rem; color:var(--accent)}
+    .brand small {margin-left:auto; font-size:.83rem; color:#d3ddd9; font-weight:500; letter-spacing:.02em}
+    h1,h2,dt,p,dd,dl {margin:0}
+    h1 {font-size:clamp(1.3rem,6.15vw,2.2rem); line-height:1.45; margin:1.75rem 0 .5rem; text-wrap:balance}
+    header p {display:flex; flex-wrap:wrap; gap:.1rem 1.5rem; font-size:.85rem; color:#c2d0c9}
+    .lead {margin-top:1.7rem; padding:1.1rem 1.25rem; border-radius:.75rem; background:var(--panel)}
+    .lead strong {display:block; margin-bottom:.3rem}
+    section {padding:1.65rem 0; border-bottom:1px solid var(--rule)}
+    h2 {font-size:1.21rem; line-height:1.55; margin-bottom:.7rem; text-wrap:pretty}
+    dt {font-weight:700; color:var(--link)}
+    dd + dt {margin-top:1rem}
+    p + p {margin-top:.7rem}
+    a {color:var(--link); text-underline-offset:.2em; text-decoration-thickness:1px}
+    a:hover {text-decoration-thickness:2px}
+    a:focus-visible {outline:3px solid currentColor; outline-offset:.25rem}
+    code {font-size:.96em}
+    address {font-style:normal; margin:.65rem 0}
+    address a {font-weight:650; font-size:1.07rem}
+    footer {font-size:.875rem; color:var(--muted); padding:1.4rem 0 2rem}
     @media print {
-      header { color:#111 }
-      section,dt { break-inside:avoid }
+      header {background:white; color:black} header p,.brand small,.brand svg {color:black}
+      h2,dt {break-after:avoid} p,dd {orphans:2; widows:2}
     }
   </style>
 </head>
 <body>
   <header>
-    <div>
-      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" fill="none">
-        <path d="M5 5v7h7M5.5 11a12 12 0 1 1-1 9" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M13 10.8v11l9-5.5z" fill="currentColor"/>
-      </svg>
-      ReplayCam <small>Android 版 1.2</small>
+    <div class="wrap">
+      <div class="brand">
+        <svg viewBox="14 14 80 80" aria-hidden="true">
+          <path d="M33,44 A24,24 0,1 1,31,61 M32,30 L32,45 L47,45" fill="none" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+          <path d="M49,44 Q49,42 51,43 L67,52.5 Q69,54 67,55.5 L51,65 Q49,66 49,64 Z" fill="currentColor"/>
+        </svg>
+        ReplayCam <small>Android 版 1.2</small>
+      </div>
+      <h1>プライバシーポリシー</h1>
+      <p><span>開発者　hotman78</span><span>更新日　<time datetime="2027-01-01">2027年1月1日</time></span></p>
     </div>
   </header>
   <main>
-    <h1>プライバシーポリシー</h1>
-    <p class="lead">ReplayCam は、直前の映像をあとから保存するため、保存操作の前から端末のメモリに一時録画します。録画データを開発者のサーバーへ送信することはありません。</p>
+    <div class="lead">
+      <strong>映像と音声は端末内で処理します。</strong>
+      ReplayCam は、直前の出来事をあとから保存できるように、保存ボタンを押す前から端末のメモリに一時録画します。アプリが録画データや設定を開発者に送ることはありません。
+    </div>
+
     <section>
-      <h2>カメラとマイクを使うとき</h2>
-      <p>カメラの利用を許可すると、撮影画面で一時録画が始まります。映像はプレビューの表示と、選んだ長さの動画の作成に使います。アプリ内で画質のメニューやクリップ一覧を開いている間も、一時録画は続きます。</p>
-      <p>マイクは初期設定でオフです。音声を動画に含めたい場合に、マイクの使用を許可してオンにしてください。マイクの設定は次回も引き継ぎます。オフにすると音声の取り込みを止め、一時録画中の未保存の音声を破棄します。すでに保存を指示した動画には影響しません。</p>
-      <p>カメラとマイクの許可は、Android の設定から ReplayCam の権限を開いて変更できます。マイクを許可しなくても映像は録画できます。</p>
+      <h2>カメラとマイクの使用</h2>
+      <p>カメラの使用を許可すると、撮影画面を開いたときに一時録画が自動で始まります。カメラの映像はプレビューの表示と動画の作成に使います。録画中にアプリ内の画質メニュー、クリップ一覧、ヘルプやプライバシーポリシーを開いても録画は続きます。</p>
+      <p>マイクは初期設定でオフです。音声を動画に含めたいときだけ、マイクの使用を許可してオンにしてください。許可が続いていれば次回も設定を引き継ぎます。オフにすると音声の取り込みを止め、未保存の音声を破棄します。すでに保存を指示した動画には影響しません。</p>
+      <p>カメラとマイクの権限は、Android の設定で ReplayCam を選んで変更できます。マイクの使用を許可しなくても映像は録画できます。</p>
     </section>
+
     <section>
-      <h2>端末での保存期間と削除方法</h2>
+      <h2>保存期間と削除方法</h2>
       <dl>
         <dt>一時録画</dt>
-        <dd>選択した時間（10～300秒）を目安に、古い映像と音声を順次破棄します。映像の区切りやメモリ容量によって保持時間は前後します。停止、画面ロック、他のアプリへの移動、カメラの切り替え、解像度の変更で、未保存の一時録画を破棄します。保存処理中のデータは書き出しが終わるまで保持します。</dd>
+        <dd>選択した時間（10〜300秒）を目安に、古い映像と音声から順に破棄します。映像の区切りやメモリの空きによって保持時間は前後します。一時録画の停止、画面のロック、別のアプリへの移動、カメラの切り替え、解像度の変更で、未保存の一時録画を破棄します。保存を受け付けたデータは書き出しが終わるまで保持します。</dd>
         <dt>保存した動画</dt>
-        <dd>保存を指示すると、映像と有効な音声を MP4 ファイルにして端末の共有ストレージの <code>Movies/ReplayCam/</code> に書き込みます。アプリは、保存した動画の一覧やサムネイルを表示するために、これらの動画と保存日時、長さを読み取ります。動画はアプリをアンインストールしても残ります。削除には端末の写真アプリやファイル管理アプリを使ってください。必要に応じてゴミ箱やバックアップも確認してください。</dd>
-        <dt>設定</dt>
-        <dd>保存時間、カメラの向き、画質、マイクの選択、権限の確認状況などを端末内のアプリ専用領域に保存します。Android の設定でアプリのデータを消去するか、アプリをアンインストールすると設定を削除できます。</dd>
+        <dd>保存を指示すると、端末の共有ストレージの <code>Movies/ReplayCam/</code> に MP4 ファイルを書き出します。保存時にマイクがオンなら、一時録画に残っている音声も含まれます。クリップ一覧とサムネイルの表示には、このアプリが保存した動画と保存日時、長さを使います。</dd>
+        <dd>動画はアプリをアンインストールしても残ります。削除するには、端末の写真アプリやファイル管理アプリを使ってください。必要に応じてゴミ箱やバックアップも確認してください。</dd>
+        <dt>アプリの設定</dt>
+        <dd>保存時間、前面・背面カメラの選択、画質、マイクの設定、権限をリクエストしたかどうかを端末内のアプリ専用領域に記録します。Android の設定でアプリのデータを消去するか、アプリをアンインストールすると削除できます。</dd>
       </dl>
     </section>
+
     <section>
-      <h2>外部アプリと共有する場合</h2>
-      <p>クリップの再生や共有を選ぶと、その動画を再生アプリや指定した共有先が読み取れるように、Android の仕組みで一時的な読み取り権限を渡します。相手のアプリが動画をコピーしたり、端末外へ送信したりする場合があります。</p>
-      <p>共有ストレージに保存した動画には、アクセスを許可した写真アプリなどもアクセスできます。端末の設定により、動画がクラウドへ自動でバックアップされる場合があります。共有先やバックアップ先に残った動画の管理と削除には、それぞれのサービスをご利用ください。</p>
+      <h2>再生・共有とバックアップ</h2>
+      <p>クリップの再生や共有を選ぶと、Android の仕組みを使い、再生アプリや指定した共有先に、その動画を読み取る権限を一時的に渡します。相手のアプリが動画をコピーしたり、端末外に送信したりする場合があります。</p>
+      <p>共有ストレージの動画は、アクセスを許可した写真アプリなども読み取れます。端末の設定によっては、動画がクラウドへ自動でバックアップされます。共有先やバックアップ先に残った動画の管理と削除には、それぞれのサービスをご利用ください。</p>
     </section>
+
     <section>
-      <h2>データの保護</h2>
-      <p>ReplayCam は Android の実行時権限を使い、映像と音声を端末内で処理します。アプリにインターネット接続権限はなく、広告や利用状況の解析用 SDK は組み込んでいません。アカウント登録は不要です。開発者は、アプリから録画データや設定を取得せず、販売もしません。</p>
+      <h2>アプリでのデータ保護</h2>
+      <p>ReplayCam は Android の権限管理を利用します。アプリにインターネット接続権限はなく、広告や利用状況の解析用 SDK も組み込んでいません。アカウント登録は不要です。開発者はアプリから映像、音声、設定を取得せず、これらを販売することもありません。</p>
     </section>
-    <section>
-      <h2>お問い合わせ</h2>
-      <p>ReplayCam のプライバシーに関するご質問は、以下の窓口にご連絡ください。動画や音声を添付する必要はありません。</p>
-      <!-- 公開前に次の 2 つの mark タグを、ストア掲載情報と一致する実際の名称と連絡先に置き換えてください。 -->
-      <dl>
-        <dt>開発者</dt>
-        <dd><mark>【公開前に入力】Google Play に掲載する開発者名</mark></dd>
-        <dt>プライバシーに関する連絡先</dt>
-        <dd><mark>【公開前に入力】問い合わせ用のメールアドレス</mark></dd>
-      </dl>
+
+    <section id="contact">
+      <h2>プライバシーに関するお問い合わせ</h2>
+      <address>開発者　hotman78<br><a href="mailto:hotmanww@gmail.com">hotmanww@gmail.com</a></address>
+      <p>録画した動画や音声を添付する必要はありません。お問い合わせの際にお送りいただくメールアドレスと本文は、ご相談への対応に使います。お問い合わせの記録の削除を希望される場合も、上記の窓口にご連絡ください。</p>
     </section>
-    <footer>ReplayCam · Android 版 1.2</footer>
   </main>
+  <footer>
+    <p>このページは GitHub Pages で配信しています。閲覧時に GitHub がセキュリティのために訪問者の IP アドレスを記録・保存します。詳しくは <a href="https://docs.github.com/ja/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages のデータ収集に関する説明</a>をご覧ください。</p>
+  </footer>
 </body>
 </html>

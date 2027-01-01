@@ -68,14 +68,14 @@ footer{padding:1.6rem 0 4rem;color:#54645e;font-size:.85rem}
 <h3>3　本番用の AAB をビルドして署名する</h3>
 <ol>
 <li>同梱の <code>ReplayCam</code> フォルダを Android Studio で開きます。<code>app/build.gradle</code> の <code>applicationId</code> に公開用 ID を設定します。コードの <code>namespace</code> はそのままで構いません。以降の更新では毎回 <code>versionCode</code> を増やします。</li>
-<li>アプリ内の連絡先を <code>app/src/main/res/values/privacy.xml</code> で設定します。名前を変える場合はマニフェスト、画面、保存フォルダの参照、説明文、画像やポリシーの表記も統一します。</li>
+<li>アプリ内の連絡先を <code>app/src/main/res/values/privacy.xml</code> で確認します。名前を変える場合はマニフェスト、画面、保存フォルダの参照、説明文、画像やポリシーの表記も統一します。</li>
 <li>Android Studio の「Build」から「Generate Signed Bundle / APK」を開き、Android App Bundle と release を選択します。手元でアップロード鍵を生成し、鍵とパスワードを安全に保管してください。秘密鍵はソースに入れません。</li>
 <li>新規アプリでは Play アプリ署名を設定し、アップロード鍵で署名した AAB を内部テストに提出します。今回の ZIP にある未署名 AAB は構造の確認用です。上の変更を反映したファイルで提出してください。</li>
 </ol>
 <p>APK の更新には ID と署名の一致が必要です。試用版と本番版を別 ID にすれば共存できますが、設定やクリップ一覧は自動移行されません。同じ ID で署名が違うと上書きできません。保存済みの動画は写真アプリでも確認してください。</p>
 <p class="refs">公式資料　<a href="https://developer.android.com/guide/app-bundle?hl=ja">AAB</a> ／ <a href="https://developer.android.com/build/configure-app-module?hl=ja">アプリ ID</a> ／ <a href="https://developer.android.com/studio/publish/app-signing">Android Studio の署名手順</a> ／ <a href="https://support.google.com/googleplay/android-developer/answer/9842756?hl=ja">Play アプリ署名</a></p>
 <h3>4　掲載素材と配信設定をそろえる</h3>
-<p>同梱の <code>publish</code> に説明文案、公開ポリシーのひな形、512×512 のアイコン、1024×500 のフィーチャーグラフィックと編集用 SVG があります。ストアには現行のアプリ画面を2点以上用意します。スマホ用は JPEG かアルファなしの24ビット PNG で、各辺 320〜3840 px、長辺は短辺の2倍未満のものを用意します。テスト映像の代わりに掲載許諾のある被写体で撮り直すのがおすすめです。</p>
+<p>同梱の <code>publish</code> に説明文案、プライバシーポリシーの HTML 原稿、512×512 のアイコン、1024×500 のフィーチャーグラフィックと編集用 SVG があります。ストアには現行のアプリ画面を2点以上用意します。スマホ用は JPEG かアルファなしの24ビット PNG で、各辺 320〜3840 px、長辺は短辺の2倍未満のものを用意します。テスト映像の代わりに掲載許諾のある被写体で撮り直すのがおすすめです。</p>
 <p>テスト版で不具合やポリシーの警告を解消し、配信する国、価格、対象ユーザーを確認して審査に提出します。審査に通るかは Google Play が判断します。</p>
 <p class="refs">公式資料　<a href="https://support.google.com/googleplay/android-developer/answer/9866151?hl=ja">画像と説明文の要件</a> ／ <a href="https://support.google.com/googleplay/android-developer/answer/9859455?hl=ja">審査の準備</a></p>
 <h3>APK を直接配る場合</h3>
@@ -90,7 +90,7 @@ footer{padding:1.6rem 0 4rem;color:#54645e;font-size:.85rem}
 <tr><td>権限</td><td>CAMERA と RECORD_AUDIO だけを宣言。インターネット、位置情報、写真や動画全体の読み取り権限はありません。保存には MediaStore を使います。</td></tr>
 <tr><td>広告・アカウント</td><td>広告、トラッキング SDK、アカウント作成機能はありません。レーティングと対象年齢は想定利用者・掲載内容に合わせて質問票に回答します。</td></tr>
 <tr><td>データ セーフティ</td><td>申告案は「収集なし・申告対象の共有なし」。映像と音声は端末内で処理します。外部アプリへの受け渡しは、利用者が選んだ動画の再生・共有に限られ、本人の想定に沿う操作であることが前提です。解析 SDK やクラウド保存を追加する場合は再判定します。</td></tr>
-<tr><td>ポリシー</td><td>アプリ名の ⓘ →「プライバシーポリシー」で閲覧できます。同梱の <code>publish/privacy-template.html</code> の開発者名・問い合わせ先を記入し、アプリ内の表記もそろえます。一般公開された、地域制限やログインがなく閲覧者が編集できない Web ページを用意し、Play Console に URL を登録してください。PDF は不可です。</td></tr>
+<tr><td>ポリシー</td><td>アプリ名の ⓘ →「プライバシーポリシー」で閲覧できます。<a href="https://hotman78.github.io/ReplayCam/privacy/">公開ページ</a>とアプリ内の開発者名・問い合わせ先を確認し、Play Console に <code>https://hotman78.github.io/ReplayCam/privacy/</code> を登録してください。原稿は <code>publish/privacy-template.html</code> にあります。</td></tr>
 </tbody></table>
 <p class="refs">公式資料　<a href="https://support.google.com/googleplay/android-developer/answer/10144311?hl=ja">ユーザーデータ</a> ／ <a href="https://support.google.com/googleplay/android-developer/answer/10787469?hl=ja">データ セーフティ</a> ／ <a href="https://developer.android.com/training/data-storage/shared/media">共有メディアの扱い</a></p>
 </section>

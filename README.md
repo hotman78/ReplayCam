@@ -15,10 +15,14 @@ sh tests/run.sh
 
 - [動作確認と検証上の制約](TESTS.md) と [実機テスト表](publish/device-tests.csv)
 - [Google Play 掲載文案](publish/listing-ja.md) と [掲載画像](publish/assets/)
-- [プライバシーポリシーのひな形](publish/privacy-template.html) と [アプリ内の表示](app/src/main/res/values/privacy.xml)
+- [プライバシーポリシー](https://hotman78.github.io/ReplayCam/privacy/) と [アプリ内の表示](app/src/main/res/values/privacy.xml)
 - [1.2 配布時点の公開ガイド](docs/ReplayCam-1.2-guide.html)（ローカルのブラウザで開けます）
 
-公開名・アプリ ID・問い合わせ先は公開前に確定します。ポリシーのひな形は開発者名と連絡先を記入してから公開し、アプリ内の記載とそろえてください。Play 提出用の AAB は本番の設定を反映して手元のアップロード鍵で署名します。
+Google Play での公開前に、アプリ名・アプリ ID・開発者名・問い合わせ先を確認します。Play 提出用の AAB は本番の設定を反映して手元のアップロード鍵で署名します。
+
+### プライバシーポリシーの更新
+
+Play Console に登録する URL は https://hotman78.github.io/ReplayCam/privacy/ です。GitHub Pages は `gh-pages` ブランチのルートから配信します。[HTML 原稿](publish/privacy-template.html) を更新したら、同じ内容を `gh-pages` の `privacy/index.html` と `index.html` に反映し、公開ページを確認してください。アプリ内の説明や連絡先の変更は、次にビルドするアプリに反映されます。
 
 ## 操作音の仕様
 
