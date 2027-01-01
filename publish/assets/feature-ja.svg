@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="500" viewBox="0 0 1024 500">
+ <defs>
+  <linearGradient id="bg" x2="1" y2=".5">
+   <stop stop-color="#12222e"/><stop offset=".68" stop-color="#154344"/><stop offset="1" stop-color="#22695b"/>
+  </linearGradient>
+  <radialGradient id="ball" cx=".3" cy=".15" r=".85">
+   <stop stop-color="#ffd88c"/><stop offset=".43" stop-color="#ffa641"/><stop offset=".84" stop-color="#ff742b"/><stop offset="1" stop-color="#e55321"/>
+  </radialGradient>
+  <g id="b">
+   <circle r="57" fill="url(#ball)"/>
+   <g fill="none" stroke="#562e23" stroke-width="4">
+    <path d="M-57 0 Q0 -13 57 0 M0 -57 Q-22 0 0 57 M-42 -38 C-10 -21 -13 14 -42 38 M36 -44 C0 -25 -3 19 36 44"/>
+   </g>
+  </g>
+  <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="22" cy="22" r="1.2" fill="#dcf6e0" opacity=".15"/></pattern>
+  <path id="tick" d="M0 0v10" stroke="#aeccbd" stroke-width="2"/>
+  <g id="seg"><path d="M0 0v17" stroke="#d4f3dd" stroke-width="2"/><use xlink:href="#tick" x="20"/><use xlink:href="#tick" x="40"/><use xlink:href="#tick" x="60"/><use xlink:href="#tick" x="80"/></g>
+ </defs>
+ <rect width="1024" height="500" fill="url(#bg)"/>
+ <path d="M490 0H1024V500H418Z" fill="url(#grid)"/>
+ <g fill="none" stroke="#a5dcbc" opacity=".12" stroke-width="2">
+  <path d="M437 570Q725 -333 1050 217 M474 585Q757 -264 1040 260 M511 603Q789 -195 1030 303"/>
+ </g>
+ <g font-family="Noto Sans CJK JP" font-weight="bold">
+  <g transform="translate(111 101) scale(.73)">
+    <path d="M33,44 A24,24 0,1 1,31,61 M32,30 L32,45 L47,45" fill="none" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" stroke="#bdff65"/>
+    <path d="M49,44 Q49,42 51,43 L67,52.5 Q69,54 67,55.5 L51,65 Q49,66 49,64 Z" fill="#bdff65"/>
+  </g>
+  <text x="180" y="151" font-size="29" fill="#ecf8f2" letter-spacing="-.7">ReplayCam</text>
+  <text x="126" y="244" fill="#f6fff7" font-size="57" letter-spacing="-2">その瞬間を、</text>
+  <text x="126" y="319" fill="#bdff65" font-size="57" letter-spacing="-2">あとから保存。</text>
+ </g>
+ <g>
+  <use xlink:href="#b" transform="translate(511 322) rotate(-85) scale(.5)" opacity=".15"/>
+  <use xlink:href="#b" transform="translate(562 226) rotate(-52) scale(.65)" opacity=".29"/>
+  <use xlink:href="#b" transform="translate(640 153) rotate(-13) scale(.83)" opacity=".56"/>
+  <use xlink:href="#b" transform="translate(759 159) rotate(33) scale(1.18)"/>
+ </g>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M981 29v241h-77" stroke="#132934" stroke-width="18"/>
+  <path d="M970 29v230h-66" stroke="#dfede4" stroke-width="10"/>
+  <path d="M814 245q27 51 27 102 M942 245q-27 51 -27 102 M830 246l74 99 M863 246l54 74 M892 246l35 49 M918 246l19 25 M922 246l-69 99 M889 246l-50 74 M858 246l-29 49 M836 246l-15 25" stroke="#cee9dc" stroke-width="4"/>
+  <path d="M803 241h164" stroke="#842e27" stroke-width="17"/><path d="M803 237h164" stroke="#ff8551" stroke-width="13"/>
+ </g>
+ <g transform="translate(0 404)">
+  <path d="M0 0h1024" stroke="#d4f3dd" opacity=".28" stroke-width="2"/>
+  <g opacity=".45">
+   <use xlink:href="#seg" x="19"/><use xlink:href="#seg" x="119"/><use xlink:href="#seg" x="219"/><use xlink:href="#seg" x="319"/><use xlink:href="#seg" x="419"/><use xlink:href="#seg" x="519"/><use xlink:href="#seg" x="619"/><use xlink:href="#seg" x="719"/><use xlink:href="#seg" x="819"/><use xlink:href="#seg" x="919"/>
+  </g>
+  <path d="M124 0H759" stroke="#bdff65" stroke-linecap="round" stroke-width="6"/>
+  <circle cx="759" r="10" fill="#bdff65" stroke="#163b38" stroke-width="3"/>
+ </g>
+</svg>

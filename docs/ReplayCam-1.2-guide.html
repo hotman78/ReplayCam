@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>ReplayCam 1.2 ｜ Android 対応状況と Google Play 公開ガイド</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172724;background:#f7f8f5;font:16px/1.8 system-ui,"Noto Sans CJK JP",sans-serif;line-break:strict;overflow-wrap:anywhere}
+header{background:#112927;color:white}main,header>div,nav>div{max-width:850px;margin:auto;padding:0 5%}header>div{padding-top:2.3rem;padding-bottom:2.4rem}
+header small,header b{color:#bdff65}h1{font-size:clamp(1.6rem,5.2vw,2.45rem);line-height:1.4;margin:.6rem 0}header p{color:#e1ece6;margin-bottom:0}
+nav{background:#e1eedd}nav>div{display:flex;gap:.4rem 1.3rem;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+nav a{font-size:.95rem;font-weight:650;text-decoration:none}a{color:#086758;text-underline-offset:3px}
+section{padding:1.8rem 0;border-bottom:1px solid #d7ded8}h2{font-size:1.36rem;line-height:1.45;margin:.4rem 0 .8rem}h3{font-size:1.06rem;color:#185746;margin:1.3rem 0 .35rem}
+p{margin:.5rem 0 1rem}li{margin-bottom:.62rem}ul,ol{padding-left:1.4rem;margin:.55rem 0 1rem}li::marker{color:#206649;font-weight:800}
+table{width:100%;border-spacing:0;font-size:.94rem;line-height:1.65;margin:1rem 0}
+td,th{padding:.8rem .75rem;border-bottom:1px solid #dbe0d9;text-align:left;vertical-align:top}th{background:#e4ece4}td{background:white}td:first-child{font-weight:600;width:29%}code{color:#255246}
+aside{padding:1rem 1.1rem;border-left:4px solid #73ab3c;background:#edf6dd;margin:1.2rem 0}
+.warning{background:#fff2db;border-left-color:#d88637}.refs{font-size:.88rem;color:#425950;margin:.8rem 0 .1rem}
+footer{padding:1.6rem 0 4rem;color:#54645e;font-size:.85rem}
+@media(min-width:900px){main,header>div,nav>div{padding-left:32px;padding-right:32px}}
+@media(max-width:480px){body{font-size:15px}td,th{padding:.68rem .45rem}nav>div{gap:.45rem .9rem}}
+@media print{body{font-size:10pt;background:white}header{background:white;color:#122}header small,header p,header b{color:#16473b}nav{display:none}h2,h3{break-after:avoid}tr,aside,li{break-inside:avoid}section{padding:.5rem 0}}
+</style></head><body>
+<header><div><small>ReplayCam　/　Android 版 1.2　/　2027年1月1日 調査</small>
+<h1>対応スマホと<br>Google Play 公開までの手順</h1>
+<p>端末で試せる<b>署名済み APK</b> と公開準備用の<b>未署名 AAB</b> を作成しました。日本のスマホ向けに Google Play で配布する想定です。ストアへの登録・申請は行っていません。</p>
+</div></header>
+<nav><div><a href="#device">対応端末</a><a href="#sound">操作音</a><a href="#release">公開手順</a><a href="#privacy">申告案</a><a href="#test">実機試験</a></div></nav>
+<main>
+<section id="device">
+<h2>どのスマホで使えるか</h2>
+<p><strong>Android 10 以上で、前面または背面のカメラを使って H.264 で録画できるスマホ</strong>を想定しています。マイクは任意です。Android 16 のスマホもこの範囲に含まれます。</p>
+<table><thead><tr><th>項目</th><th>APK と AAB の確認結果</th></tr></thead><tbody>
+<tr><td>Android 9 以前</td><td>対象外。Android 9（API 28）の設定で APK の選択が拒否されました。</td></tr>
+<tr><td>Android 10〜17</td><td>API 29〜37 の各端末設定で、bundletool が AAB から対応 APK を選択できました。これは配布候補の選択試験です。各 OS でのカメラ動作は別に確認が必要です。</td></tr>
+<tr><td>実行試験</td><td>Android 10 仮想端末で 1.1 から 1.2 への更新、録画、保存・再生用 MP4、操作音を確認しました。Android 16 は仮想端末の初期起動が完了せず、配布設定のみ確認済みです。物理端末での動作は未確認です。</td></tr>
+<tr><td>対象 API</td><td><code>minSdk 29</code>、<code>targetSdk 36</code>、<code>compileSdk 36</code>。OS の上限指定はありません。一般スマホの新規・更新に必要な API 36 以上を満たします。申請直前にも再確認してください。</td></tr>
+<tr><td>カメラと画質</td><td>Camera2 でプレビューと H.264 圧縮を同時に使えることが必要です。上限は 1920×1080。自動では通常 720p を優先し、ソフトウェア圧縮では低い解像度を選びます。外付けカメラだけの端末には対応していません。</td></tr>
+<tr><td>CPU とメモリ</td><td>アプリにネイティブ共有ライブラリ（.so）は含まれません。特定 CPU 用のバイナリによる制限はありません。16 KB ページサイズ対応の構成で、16 KB 端末での実測は未実施です。</td></tr>
+<tr><td>容量の目安</td><td>音声ありで300秒なら通常設定で 720p 約146 MB、1080p 約172 MB。圧縮済み一時データの上限は通常192 MiB、低メモリ時96 MiBです。負荷やデータ量で保持時間が短くなることがあります。</td></tr>
+</tbody></table>
+<p>対応機種の台数は未確定です。Play Console に本番 ID の AAB をアップロードし、デバイス カタログで対応・除外とその理由を確認します。カメラ構成や速度の違いは配布判定だけでは分かりません。</p>
+<p class="refs">公式資料　<a href="https://support.google.com/googleplay/android-developer/answer/11926878?hl=ja">対象 API</a> ／ <a href="https://developer.android.com/guide/topics/manifest/uses-sdk-element">OS バージョン指定</a> ／ <a href="https://developer.android.com/guide/topics/manifest/uses-feature-element">端末機能</a> ／ <a href="https://support.google.com/googleplay/android-developer/answer/7353455?hl=ja">デバイス カタログ</a> ／ <a href="https://developer.android.com/guide/practices/page-sizes">16 KB 対応</a></p>
+</section>
+<section id="sound">
+<h2>操作音が鳴るタイミング</h2>
+<table><thead><tr><th>操作</th><th>挙動</th></tr></thead><tbody>
+<tr><td>一時録画を開始</td><td>カメラが連続撮影の開始要求を受理したら端末標準の録画開始音。画面復帰やカメラ・解像度の変更で録画を再開するときも鳴ります。</td></tr>
+<tr><td>保存ボタン・音量キー・保存して変更</td><td>押した時刻でクリップを区切り、保存する範囲を確定した直後にシャッター音。保存の成否は画面に別途表示します。「保存して変更」は次の録画開始音が続きます。</td></tr>
+<tr><td>停止・秒数変更</td><td>録画終了音は要求しません。端末のタッチ操作音やバイブレーションが生じる場合はあります。</td></tr>
+</tbody></table>
+<p>Android 10 の仮想スピーカー出力を端末標準の音源と照合しました。起動・再開・画質変更後は録画開始音、中央ボタン・音量キーでの保存はシャッター音が出力されました。停止操作では通常のタッチ音のみでした。</p>
+<p>保存操作の音は、その操作で確定した動画の範囲より後に鳴らします。マイクがオンなら、録画開始音や以前の保存音が次の動画に入る可能性はあります。端末の音量、マナーモード、Bluetooth などの設定は変更しません。実際の聞こえ方は端末で確認してください。</p>
+<aside>保存前からカメラと、オンにした場合はマイクも動きます。録画開始前に周囲に説明し、施設の撮影ルールを守ってください。操作音だけで撮影の許可が得られるわけではありません。</aside>
+<p class="refs">参考　<a href="https://developer.android.com/reference/android/media/MediaActionSound">撮影音 API</a> ／ <a href="https://developer.android.com/about/versions/17/changes/bg-audio">Android 17 の音声再生制限</a> ／ <a href="https://www.moj.go.jp/keiji1/keiji12_00200.html">法務省の撮影に関する Q&amp;A</a></p>
+</section>
+<section id="release">
+<h2>ストア公開までの手順</h2>
+<h3>1　配布先・公開名・アプリ ID を決める</h3>
+<p>今回の試用 APK は <code>jp.replaycam.app</code>、バージョン 1.2、versionCode 3 です。1.0、1.1 と同じ証明書で署名しました。試用鍵は公開用に引き継がず、配布元が継続して管理できる本番用のアプリ ID と署名を決めてください。公開後の ID 変更は別アプリ扱いです。</p>
+<aside class="warning">iOS に <a href="https://apps.apple.com/jp/app/replaycam-timeshift-camera/id590197399">ReplayCam - timeshift camera</a> という同分野のアプリがあります。現段階では試作名を残しました。名称の利用可否や商標は未確定です。公開前に両ストアと <a href="https://www.j-platpat.inpit.go.jp/">J-PlatPat</a> で名称・読み・類似名を調べてください。</aside>
+<h3>2　アカウントの条件を確認する</h3>
+<ul>
+<li>Play Console の登録料は初回25米ドル。本人確認と、対象となる新規個人アカウントでは Android 10 以上の root 化していない実機による端末確認があります。</li>
+<li>個人アカウントでは氏名、住所に基づく国、デベロッパーのメールアドレスが公開され、収益化する場合は完全な住所も表示されます。公開用メールアドレスを用意してから登録するのがおすすめです。</li>
+<li>2023年11月13日以降に作成した個人アカウントは、12人以上のテスターが連続14日以上オプトインするクローズドテストを実施します。参加者の利用状況や意見、改善点を記録し、条件を満たしてから製品版へのアクセスを申請します。</li>
+</ul>
+<p class="refs">公式資料　<a href="https://support.google.com/googleplay/android-developer/answer/6112435?hl=ja">登録料</a> ／ <a href="https://support.google.com/googleplay/android-developer/answer/13628312?hl=ja">公開される情報</a> ／ <a href="https://support.google.com/googleplay/android-developer/answer/14316361?hl=ja">デバイス確認</a> ／ <a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=ja">テスト要件</a></p>
+<h3>3　本番用の AAB をビルドして署名する</h3>
+<ol>
+<li>同梱の <code>ReplayCam</code> フォルダを Android Studio で開きます。<code>app/build.gradle</code> の <code>applicationId</code> に公開用 ID を設定します。コードの <code>namespace</code> はそのままで構いません。以降の更新では毎回 <code>versionCode</code> を増やします。</li>
+<li>アプリ内の連絡先を <code>app/src/main/res/values/privacy.xml</code> で設定します。名前を変える場合はマニフェスト、画面、保存フォルダの参照、説明文、画像やポリシーの表記も統一します。</li>
+<li>Android Studio の「Build」から「Generate Signed Bundle / APK」を開き、Android App Bundle と release を選択します。手元でアップロード鍵を生成し、鍵とパスワードを安全に保管してください。秘密鍵はソースに入れません。</li>
+<li>新規アプリでは Play アプリ署名を設定し、アップロード鍵で署名した AAB を内部テストに提出します。今回の ZIP にある未署名 AAB は構造の確認用です。上の変更を反映したファイルで提出してください。</li>
+</ol>
+<p>APK の更新には ID と署名の一致が必要です。試用版と本番版を別 ID にすれば共存できますが、設定やクリップ一覧は自動移行されません。同じ ID で署名が違うと上書きできません。保存済みの動画は写真アプリでも確認してください。</p>
+<p class="refs">公式資料　<a href="https://developer.android.com/guide/app-bundle?hl=ja">AAB</a> ／ <a href="https://developer.android.com/build/configure-app-module?hl=ja">アプリ ID</a> ／ <a href="https://developer.android.com/studio/publish/app-signing">Android Studio の署名手順</a> ／ <a href="https://support.google.com/googleplay/android-developer/answer/9842756?hl=ja">Play アプリ署名</a></p>
+<h3>4　掲載素材と配信設定をそろえる</h3>
+<p>同梱の <code>publish</code> に説明文案、公開ポリシーのひな形、512×512 のアイコン、1024×500 のフィーチャーグラフィックと編集用 SVG があります。ストアには現行のアプリ画面を2点以上用意します。スマホ用は JPEG かアルファなしの24ビット PNG で、各辺 320〜3840 px、長辺は短辺の2倍未満のものを用意します。テスト映像の代わりに掲載許諾のある被写体で撮り直すのがおすすめです。</p>
+<p>テスト版で不具合やポリシーの警告を解消し、配信する国、価格、対象ユーザーを確認して審査に提出します。審査に通るかは Google Play が判断します。</p>
+<p class="refs">公式資料　<a href="https://support.google.com/googleplay/android-developer/answer/9866151?hl=ja">画像と説明文の要件</a> ／ <a href="https://support.google.com/googleplay/android-developer/answer/9859455?hl=ja">審査の準備</a></p>
+<h3>APK を直接配る場合</h3>
+<p>Google は2027年1月から、認定 Android 端末での開発者確認を数か月かけて世界へ広げると発表しています。日本の全端末で特定の日に一斉に適用されるとは確認できません。Google Play を使う場合は Play Console でパッケージの登録状況を確認します。Play 外だけで配布する場合も Android Developer Console の開発者確認とアプリ登録を確認してください。</p>
+<p class="refs">公式資料　<a href="https://developer.android.com/blog/posts/android-developer-verification-2027?hl=ja">2027年の展開計画</a> ／ <a href="https://developer.android.com/developer-verification">開発者確認</a></p>
+</section>
+<section id="privacy">
+<h2>申告内容の下書き</h2>
+<p>試用版のカメラとマイク、端末内の動画処理、外部アプリへの再生・共有を確認した結果です。公開版の SDK や機能が増えたら見直してください。</p>
+<table><thead><tr><th>項目</th><th>現時点の判断</th></tr></thead><tbody>
+<tr><td>アプリのアクセス</td><td>ログイン不要。カメラ許可で撮影可能。マイクは任意で初期値はオフ。撮影画面から離れた後のバックグラウンド録画は行いません。</td></tr>
+<tr><td>権限</td><td>CAMERA と RECORD_AUDIO だけを宣言。インターネット、位置情報、写真や動画全体の読み取り権限はありません。保存には MediaStore を使います。</td></tr>
+<tr><td>広告・アカウント</td><td>広告、トラッキング SDK、アカウント作成機能はありません。レーティングと対象年齢は想定利用者・掲載内容に合わせて質問票に回答します。</td></tr>
+<tr><td>データ セーフティ</td><td>申告案は「収集なし・申告対象の共有なし」。映像と音声は端末内で処理します。外部アプリへの受け渡しは、利用者が選んだ動画の再生・共有に限られ、本人の想定に沿う操作であることが前提です。解析 SDK やクラウド保存を追加する場合は再判定します。</td></tr>
+<tr><td>ポリシー</td><td>アプリ名の ⓘ →「プライバシーポリシー」で閲覧できます。同梱の <code>publish/privacy-template.html</code> の開発者名・問い合わせ先を記入し、アプリ内の表記もそろえます。一般公開された、地域制限やログインがなく閲覧者が編集できない Web ページを用意し、Play Console に URL を登録してください。PDF は不可です。</td></tr>
+</tbody></table>
+<p class="refs">公式資料　<a href="https://support.google.com/googleplay/android-developer/answer/10144311?hl=ja">ユーザーデータ</a> ／ <a href="https://support.google.com/googleplay/android-developer/answer/10787469?hl=ja">データ セーフティ</a> ／ <a href="https://developer.android.com/training/data-storage/shared/media">共有メディアの扱い</a></p>
+</section>
+<section id="test"><h2>公開前に実機で試したいこと</h2>
+<aside class="warning"><strong>いちばん重要な未確認点は、動画の長さと滑らかさです。</strong> Android 10 の低速な仮想端末で 720p・10秒を選び、2回保存した結果は16.018秒と11.670秒でした。どちらも全編をデコードできましたが、各5フレームしかありませんでした。キーフレームからの切り出しと最終フレームの表示時間により、低フレームレートでは指定時間から大きくずれることがあります。同じ環境で自動（320×240）にすると10.935秒で31フレームでした。</aside>
+<ol>
+<li><strong>開始・保存・停止</strong>　10秒を選び、時計を映します。開始音、中央ボタンと音量キーでの保存音、停止時に終了音がないことを確認します。保存した MP4 に操作直後の映像が含まれないかも調べます。</li>
+<li><strong>マイクと音声</strong>　権限拒否、オン・オフ、マナーモード、イヤホン、Bluetooth で確認します。手拍子を撮り、音ずれと撮影音の入り方を調べます。</li>
+<li><strong>長時間</strong>　720p・1080p それぞれで120秒と300秒を試し、保存しながら次の映像を取り込めるか、発熱、空き容量、時間差、コマ落ちを記録します。</li>
+<li><strong>画面切り替え</strong>　前後カメラ、縦横、画質変更、停止・再開、画面ロック、着信、再生・共有を試します。アプリを離れたときにカメラとマイクが止まり、未保存分が消えることを確認します。</li>
+<li><strong>機種差</strong>　まず手元の実機で確認し、次に古い Android 10〜12、別メーカーの Android 13〜16、Android 17 の端末を加えると、カメラと音の違いを比較できます。テスト記入用の CSV も同梱しています。</li>
+</ol>
+</section>
+<footer>ReplayCam 1.2　・　日本向け試用版の技術調査。リンク先は Google、Android Developers、法務省などの資料です。申請時点で最新の要件と実際の公開用ビルドを再確認してください。</footer>
+</main></body></html>
